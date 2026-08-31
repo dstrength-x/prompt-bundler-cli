@@ -1,0 +1,16 @@
+{
+  "name": "prompt-bundler-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Resolve prompt template partials into one Markdown bundle.",
+  "author": "Dawid Horak",
+  "license": "MIT",
+  "scripts": {
+    "bundle": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
