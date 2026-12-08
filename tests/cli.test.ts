@@ -71,6 +71,20 @@ test("fails with exit code one on a missing partial", () => {
   assert.match(result.err, /missing partial ghost/);
 });
 
+test("replaces missing partials with --allow-missing", () => {
+  const root = mkdtempSync(join(tmpdir(), "pbundle-cli-"));
+  writeFileSync(join(root, "main.md"), "before {{> ghost}} after", "utf8");
+  const result = invoke([
+    join(root, "main.md"),
+    "--partials",
+    join(root, "partials"),
+    "--allow-missing",
+  ]);
+  assert.equal(result.code, 0);
+  assert.equal(result.out, "before  after");
+  assert.match(result.err, /warning: missing partial ghost/);
+});
+
 test("rejects unknown flags with exit code two", () => {
   const result = invoke(["main.md", "--nope"]);
   assert.equal(result.code, 2);
