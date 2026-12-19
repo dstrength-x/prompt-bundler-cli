@@ -5,6 +5,9 @@ A small bundler for prompt templates. It reads a main Markdown file, resolves
 document. Cycles, missing partials, and excessive nesting are reported as
 errors.
 
+Partial names resolve inside the partials directory, so `{{> shared/head}}`
+reads `partials/shared/head.md`.
+
 ```
 node --experimental-strip-types src/cli.ts main.md --partials partials --out bundle.md
 ```
